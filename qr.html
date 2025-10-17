@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Code</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+      }
+      .qr-container {
+        text-align: center;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+      .qr-container img {
+        width: 200px;
+        height: 200px;
+      }
+      .qr-container p {
+        margin-top: 10px;
+        font-size: 16px;
+        color: #333;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const qrContainer = document.querySelector(".qr-container");
+        const qrCodeCanvas = document.createElement("canvas");
+        qrContainer.insertBefore(qrCodeCanvas, qrContainer.firstChild);
+
+        // Use the current origin so the QR points to the deployed site instead of localhost
+        const targetUrl = "https://qr-love.vercel.app/";
+
+        QRCode.toCanvas(
+          qrCodeCanvas,
+          targetUrl,
+          { width: 200 },
+          function (error) {
+            if (error) console.error(error);
+            console.log("QR code generated successfully!", targetUrl);
+          }
+        );
+      });
+    </script>
+  </head>
+  <body>
+    <div class="qr-container">
+      <p>For You</p>
+    </div>
+  </body>
+</html>
